@@ -1,0 +1,43 @@
+{
+  "name": "skimcode",
+  "version": "1.0.1",
+  "description": "Local, zero-network toolkit for reading dense prose like code: browser extension, offline reading desk, CLI, and cross-harness agent skill.",
+  "author": "kamal-v8",
+  "license": "MIT",
+  "homepage": "https://kamal-v8.github.io/skimcode/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kamal-v8/skimcode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kamal-v8/skimcode/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "skimcode",
+    "readability",
+    "prose",
+    "clauses",
+    "cli",
+    "audit",
+    "offline"
+  ],
+  "files": [
+    "cli/",
+    "packages/",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "skimcode": "./cli/skimcode.mjs"
+  },
+  "scripts": {
+    "sync": "node scripts/sync-core.mjs",
+    "test": "node --test tests/engine.test.mjs",
+    "package": "node scripts/package-extension.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}

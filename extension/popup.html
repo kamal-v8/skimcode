@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>SkimCode</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+        <rect width="24" height="24" rx="5.5" fill="currentColor"/>
+        <path d="M7.6 6.2H5.2v11.6h2.4M16.4 6.2h2.4v11.6h-2.4" fill="none" stroke="var(--mark-ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8.9 8.3l3.7 3.7-3.7 3.7" fill="none" stroke="var(--mark-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="13.4" y="13.7" width="2.6" height="2.6" rx="0.6" fill="#e09f3e"/>
+      </svg>
+      <span>SkimCode</span>
+    </div>
+    <span class="status" id="status">Off</span>
+  </header>
+
+  <main class="body">
+    <button type="button" class="primary" id="toggleBtn" autofocus>
+      <span id="toggleLabel">Format this page</span>
+      <kbd>Alt+Shift+S</kbd>
+    </button>
+    <p class="notice" id="notice" hidden></p>
+
+    <div class="opts" role="group" aria-label="Formatting options">
+      <label class="opt">
+        <span>
+          <span class="opt-title">Indent clauses</span>
+          <span class="opt-sub">Break sentences at conjunctions</span>
+        </span>
+        <input type="checkbox" data-key="indentMode">
+      </label>
+      <label class="opt">
+        <span>
+          <span class="opt-title">Word anchors</span>
+          <span class="opt-sub">Bold leading letters of words</span>
+        </span>
+        <input type="checkbox" data-key="anchor">
+      </label>
+      <label class="opt">
+        <span>
+          <span class="opt-title">Long words</span>
+          <span class="opt-sub">Highlight words of 9+ letters</span>
+        </span>
+        <input type="checkbox" data-key="longWords">
+      </label>
+      <label class="opt">
+        <span>
+          <span class="opt-title">Monospace prose</span>
+          <span class="opt-sub">Use monospace font on blocks</span>
+        </span>
+        <input type="checkbox" data-key="monospace">
+      </label>
+      <label class="opt">
+        <span>
+          <span class="opt-title">On-page restore pill</span>
+          <span class="opt-sub">Show corner bar while active</span>
+        </span>
+        <input type="checkbox" data-key="showPill">
+      </label>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span>On-demand only</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
