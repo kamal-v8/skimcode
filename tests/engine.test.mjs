@@ -27,6 +27,11 @@ test('extracts long parentheticals as comments while keeping short ones inline',
   assert(parts[0].text.includes('(usually)'));
   assert.equal(parts[1].isComment, true);
   assert.equal(parts[1].text, '(which happens when logs rotate unreliably).');
+
+  const mid = Engine.extractParentheticals('Its architecture (long deprecated in V1 engines), core principles remain foundational.');
+  assert.equal(mid.length, 3);
+  assert.equal(mid[1].text, '(long deprecated in V1 engines),');
+  assert.equal(mid[2].text, 'core principles remain foundational.');
 });
 
 test('preserves fenced code blocks verbatim in parseDocument', () => {

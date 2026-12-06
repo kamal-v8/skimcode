@@ -10,6 +10,10 @@ Mozilla signs and hosts Firefox extensions for free. You can choose **Listed** (
    ```bash
    npm run verify
    npm run package
+   # Builds:
+   #   dist/skimcode-chromium.zip
+   #   dist/skimcode-gecko.xpi
+   #   dist/skimcode-reader.zip
    npx web-ext lint --source-dir extension
    ```
    (`web-ext lint` passes with **0 errors, 0 notices, 0 warnings** for both Desktop Firefox `140.0+` and Firefox for Android `142.0+`.)
@@ -57,7 +61,8 @@ Edge accepts Chromium Manifest V3 packages and has no developer fee.
 
 1. Push the repository publicly to GitHub:
    - `.github/workflows/ci.yml` runs `npm run verify` and attaches `dist/` artifacts automatically.
-   - `.github/workflows/pages.yml` deploys `reader/` and `PRIVACY.md` to GitHub Pages (enable **Settings → Pages → Source: GitHub Actions**).
+- `.github/workflows/release.yml` publishes `dist/skimcode-chromium.zip`, `dist/skimcode-gecko.xpi`, and `dist/skimcode-reader.zip` to GitHub Releases on `v*` tags.
+- `.github/workflows/pages.yml` deploys `reader/` and `PRIVACY.md` to GitHub Pages (`https://kamal-v8.github.io/skimcode/`).
 2. Index on `skills.sh` directly from GitHub:
    ```bash
    npx skills add kamal-v8/skimcode

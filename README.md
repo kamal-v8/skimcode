@@ -1,99 +1,97 @@
+<img src="extension/icons/icon-128.png" alt="SkimCode icon" width="48" height="48" align="right">
+
 # SkimCode
 
-Clean-room, zero-network toolkit for reading dense prose like structured code: indented clauses, flagged negations/conditionals/obligations, extracted numbers, and optional word-prefix fixation anchors.
+**Read dense prose like structured code.** Zero-dependency, zero-network clause formatter, trap auditor, offline reading desk, and browser extension.
 
-## Architecture
-
-One shared, zero-dependency core engine (`packages/core/engine.js`) powers every component:
-
-| Path | Description |
-| --- | --- |
-| `packages/core/engine.js` | Shared clean-room sentence/clause parser, fenced code-block protector, signal extractor, and inline tokenizer. |
-| `extension/` | Cross-browser Manifest V3 extension (Chromium & Firefox 140+) using `activeTab` + `scripting` on demand (`Alt+Shift+S` or toolbar click) with zero host permissions or background workers. |
-| `reader/` | Standalone offline HTML reading desk (`index.html`) with **Negations**, **Conditionals & Exceptions**, **Obligations & Figures**, and **Outline** rail, plus **Code / Editorial** reading modes. |
-| `cli/` | Node CLI (`skimcode`) outputting `plain`, `ansi`, `json`, `html`, or standalone `html-page`. |
-| `skills/skimcode/` | Self-contained [Agent Skills](https://agentskills.io) package (`SKILL.md`, `scripts/skimcode.mjs`, `references/rules.md`) installable across 38+ harnesses via `npx skills add`. |
-| `tests/` | Unit test suite (`node --test tests/engine.test.mjs`). |
-
----
-
-## Install the Skill (Any Harness via `skills.sh` / GitHub)
-
-Once pushed to GitHub, any user or AI agent can install the skill into Claude Code, Codex, Cursor, Antigravity, Gemini CLI, OpenCode, and other compatible harnesses with one command:
+[![GitHub stars](https://img.shields.io/github/stars/kamal-v8/skimcode?style=flat&color=222732&labelColor=111317)](https://github.com/kamal-v8/skimcode/stargazers)
+[![License: MIT](https://img.shields.io/badge/license-MIT-222732?labelColor=111317)](./LICENSE)
+[![Network](https://img.shields.io/badge/network-0%20requests-1e734b?labelColor=111317)](./PRIVACY.md)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-kamalv8-d6b36a?style=flat&labelColor=111317)](https://buymeacoffee.com/kamalv8)
 
 ```bash
+# Install the Agent Skill (Claude Code, Codex, Cursor, Antigravity, Gemini CLI, OpenCode)
 npx skills add kamal-v8/skimcode
 ```
 
-*(Note: `npx skills add` by Vercel Labs reads directly from your public GitHub repository and automatically indexes the skill on `skills.sh`—no separate upload portal is needed.)*
+- **Live Reading Desk (Share / Try):** https://kamal-v8.github.io/skimcode/
+- **Downloads (Extension + Offline Reader):** https://github.com/kamal-v8/skimcode/releases
 
-For local installs from a clone:
+---
 
-```bash
-./install.sh --harness all
+## Before / After (Live Webpage)
+
+| Raw dense prose (`mlsys-notes` nano-vLLM) | Formatted in-place with SkimCode |
+| --- | --- |
+| ![Dense prose before SkimCode](docs/assets/nanovllm-before.jpg) | ![Structured clauses after SkimCode](docs/assets/nanovllm-after.jpg) |
+
+```text
+Standard workspace subscriptions renew automatically
+  on your monthly billing date,
+  unless you cancel at least 24 hours
+    before the renewal window closes.
+We never charge restocking fees on digital seats,
+  and unused team credits do not expire within the first 12 months.
 ```
 
 ---
 
-## CLI Usage
+## Reading Desk & Browser Extension
 
-```bash
-node cli/skimcode.mjs --demo
-node cli/skimcode.mjs --audit path/to/policy.md
-node cli/skimcode.mjs --width 64 --stats path/to/policy.md
-node cli/skimcode.mjs --json path/to/policy.md
-node cli/skimcode.mjs --html --anchor -o out.html path/to/policy.md
-```
+| Offline Reading Desk (`reader/`) | Extension Popup (`extension/`, `Alt+Shift+S`) |
+| --- | --- |
+| ![SkimCode Local Reading Desk](docs/assets/reader.jpg) | ![SkimCode Extension Popup](docs/assets/extension-popup.png) |
 
 ---
 
-## Browser Extension (Chromium & Firefox)
+## What's Inside
 
-### Install Locally (No Store Required)
+| Surface | Path | Install / Run |
+| --- | --- | --- |
+| **Agent Skill** | [`skills/skimcode/`](skills/skimcode/SKILL.md) | `npx skills add kamal-v8/skimcode` |
+| **Reading Desk** | [`reader/`](reader/index.html) | [Open live](https://kamal-v8.github.io/skimcode/) or unzip `skimcode-reader.zip` from [Releases](https://github.com/kamal-v8/skimcode/releases) |
+| **Extension** | [`extension/`](extension/manifest.json) | Firefox Desktop 140+ / Android 142+ & Chromium MV3 (`activeTab` on demand) |
+| **Node CLI** | [`cli/skimcode.mjs`](cli/skimcode.mjs) | `node cli/skimcode.mjs --demo` · `--audit` · `--json` · `--html` |
 
-#### Chromium (Chrome, Brave, Edge, Arc, Vivaldi)
+<details>
+<summary><strong>Local install &amp; CLI quick commands</strong></summary>
 
-1. Download and extract this repository (or extract `skimcode-chromium.zip` from Releases into a permanent folder—keep the folder on disk while using the extension).
-2. Open `chrome://extensions` (or `brave://extensions` / `edge://extensions`).
-3. Turn **Developer mode** ON (top-right toggle).
-4. Click **Load unpacked** and select the `extension/` folder.
-5. Pin **SkimCode** to your toolbar, then click it (or press **`Alt+Shift+S`** → **`Enter`**) on any webpage to format or restore.
+- **Chromium (Chrome / Brave / Edge / Arc):** Download `skimcode-chromium.zip` from [Releases](https://github.com/kamal-v8/skimcode/releases) -> extract -> `chrome://extensions` -> **Developer mode ON** -> **Load unpacked**.
+- **Firefox / Zen (temporary local test):** Open `about:debugging#/runtime/this-firefox` -> **Load Temporary Add-on…** -> select `extension/manifest.json`. *(Normal Firefox requires Mozilla-signed builds via Firefox Add-ons for permanent install.)*
+- **Skill from clone:** `./install.sh --harness all`
+- **CLI audit & offline HTML:**
+  ```bash
+  node cli/skimcode.mjs --demo
+  node cli/skimcode.mjs --audit policy.md
+  node cli/skimcode.mjs --html --anchor -o out.html policy.md
+  ```
+- **Verify & package:** `npm run verify` · `npm run package`
 
-#### Firefox / Gecko (Firefox 140+, Zen, LibreWolf)
-
-*Note: Standard release Firefox disables unsigned add-ons after browser restart; temporary local loading is for the current session (or permanent once signed for $0 via [Firefox Add-ons](https://addons.mozilla.org/developers/), or in Firefox Developer Edition / Nightly).*
-
-1. Open `about:debugging#/runtime/this-firefox`.
-2. Click **Load Temporary Add-on…**.
-3. Select `extension/manifest.json` (or `dist/skimcode-gecko.xpi`).
-4. Click the **SkimCode** icon in the toolbar (or Extensions puzzle menu) or press **`Alt+Shift+S`** → **`Enter`** on any webpage.
-
-### Build Packaged Archives & Publish
-
-```bash
-npm run package
-# Outputs:
-#   dist/skimcode-chromium.zip
-#   dist/skimcode-gecko.xpi
-```
-
-The extension requests only `activeTab`, `scripting`, and `storage`, declares Firefox AMO `data_collection_permissions: { required: ["none"] }`, and uses clean unminified JS so no source-reproducibility bundle is required. See [PUBLISHING.md](./PUBLISHING.md) for the step-by-step Firefox Add-ons (free), Edge Add-ons (free), and Chrome Web Store guides.
+</details>
 
 ---
 
-## Development & Verification
+## Docs & Repository
 
-```bash
-npm run sync     # Sync packages/core/engine.js -> extension/, reader/, and standalone skill CLI
-npm run verify   # Check core sync, manifest/AMO rules, icons, JS syntax, unit tests, and skill CLI
+```text
+skimcode/
+  packages/core/   Shared zero-dependency parser & tokenizer
+  extension/       Manifest V3 browser extension (Firefox + Chromium)
+  reader/          Offline split-edit reading desk & Signal Inspector
+  cli/             Zero-dependency Node CLI (--demo, --audit, --json, --html)
+  skills/skimcode/ Self-contained Agent Skill for skills.sh
+  docs/            JOURNEY.md, PUBLISHING.md, and screenshots
 ```
+
+- [docs/JOURNEY.md](docs/JOURNEY.md) — How SkimCode was built and shipped for `$0`
+- [docs/PUBLISHING.md](docs/PUBLISHING.md) — Store submission, npm CLI, and GitHub Pages guide
+- [PRIVACY.md](PRIVACY.md) — Zero data collection / zero network requests guarantee
 
 ---
 
-## Inspiration & Prior Art
+## Inspiration & Credits
 
-SkimCode is an independent clean-room implementation inspired by:
-
-- **[codeshape.vercel.app](https://codeshape.vercel.app/)** — Original *"read prose like code"* web application concept (clause breaking, syntax coloring, focus mode, and sentence linking).
-- **[`sssemil`](https://gist.github.com/sssemil)** — Author of [`CodeShape-In-Place.user.js`](https://gist.github.com/sssemil/b2951c41c2c3244d5ac8bf4431667cfc), which inspired on-page DOM formatting, inline HTML preservation, long-word highlights, and light/dark page adaptation.
-- **Word-prefix fixation anchors** — Inspired by half-bold reading fixation techniques.
+- **[codeshape.vercel.app](https://codeshape.vercel.app/)** — Original *"read prose like code"* reading desk concept (clause indentation, semantic highlights, focus mode).
+- **[`sssemil`](https://gist.github.com/sssemil)** — [`CodeShape-In-Place.user.js`](https://gist.github.com/sssemil/b2951c41c2c3244d5ac8bf4431667cfc) for in-place DOM formatting and fixation anchors.
+- **Skill packaging** — Built around the open [Agent Skills](https://agentskills.io) format and Vercel's [`skills`](https://skills.sh) ecosystem.
+- **Support:** If SkimCode saves you time reading dense specs, [Buy Me a Coffee](https://buymeacoffee.com/kamalv8).

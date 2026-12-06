@@ -155,6 +155,14 @@ const Engine = (() => {
     for (const seg of segments) {
       if (!seg.isComment && /^[.,;:!?]+$/.test(seg.text) && cleaned.length > 0) {
         cleaned[cleaned.length - 1].text += seg.text;
+      } else if (!seg.isComment && cleaned.length > 0 && cleaned[cleaned.length - 1].isComment) {
+        const m = seg.text.match(/^([,;:])\s+([\s\S]+)$/);
+        if (m) {
+          cleaned[cleaned.length - 1].text += m[1];
+          cleaned.push({ text: m[2], isComment: false });
+          continue;
+        }
+        cleaned.push(seg);
       } else {
         cleaned.push(seg);
       }
