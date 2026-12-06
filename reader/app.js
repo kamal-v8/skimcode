@@ -102,8 +102,11 @@ curl -s https://api.service.internal/v2/status.json | jq '.uptime'
   function configureRepoLinks() {
     const ghUser = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : null;
     const slug = ghUser ? `${ghUser}/skimcode` : REPO_SLUG;
+    const owner = slug.split('/')[0];
     $('#skillInstallCmd').textContent = `npx skills add ${slug}`;
     $('#repoExtLink').href = `https://github.com/${slug}`;
+    $('#repoReleasesLink').href = `https://github.com/${slug}/releases`;
+    $('#pagesLink').href = `https://${owner}.github.io/skimcode/`;
   }
 
   function locateSpans(src, texts) {
